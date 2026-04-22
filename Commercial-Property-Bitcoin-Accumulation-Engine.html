@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paralel. — Commercial Loan Model v4</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Figtree:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root{--bg:#EDF2F8;--surf:#FFFFFF;--surf2:#F4F8FC;--surf3:#E4EDF6;--border:rgba(0,32,96,0.10);--border2:rgba(0,32,96,0.18);--navy:#002060;--cyan:#00A8E6;--cbg:rgba(0,168,230,0.09);--orange:#F7931A;--obg:rgba(247,147,26,0.09);--green:#27AE60;--gbg:rgba(39,174,96,0.09);--red:#C0392B;--text:#0D1E35;--text2:#3D5470;--text3:#7A90A8;--sh:0 2px 12px rgba(0,32,96,0.07);--r:10px;--r2:16px;--fu:'Fraunces',Georgia,serif;--fb:'Figtree',sans-serif;--fm:'JetBrains Mono',monospace}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:14px}
+body{font-family:var(--fb);background:var(--bg);color:var(--text);min-height:100vh}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;background:var(--navy);position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,0,0,0.18)}
+.hl{display:flex;align-items:baseline;gap:16px}
+.logo{font-family:var(--fu);font-weight:700;font-size:1.45rem;color:#FFF}
+.logo span{color:var(--cyan)}
+.tag{font-size:.72rem;color:rgba(255,255,255,0.50);letter-spacing:.04em;text-transform:uppercase}
+.bdg{font-family:var(--fm);font-size:.63rem;color:var(--cyan);border:1px solid rgba(0,168,230,0.35);padding:4px 10px;border-radius:20px}
+.bdg.b{color:var(--orange);border-color:rgba(247,147,26,0.35)}
+.app{display:flex;height:calc(100vh - 55px);overflow:hidden}
+.inp{width:318px;min-width:318px;background:var(--surf);border-right:1px solid var(--border2);overflow-y:auto;padding:18px 18px 40px;display:flex;flex-direction:column}
+.inp::-webkit-scrollbar{width:4px}.inp::-webkit-scrollbar-thumb{background:#C5D4E4;border-radius:2px}
+.sl{font-family:var(--fm);font-size:.64rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);padding:14px 0 8px;border-bottom:2px solid var(--cyan);margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.sl.o{border-bottom-color:var(--orange)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);display:inline-block}.dot.o{background:var(--orange)}
+.ir{margin-bottom:16px}
+.it{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.il{font-size:.84rem;font-weight:500;color:var(--text2)}
+.iv{font-family:var(--fm);font-size:.88rem;font-weight:500;color:var(--navy)}.iv.o{color:var(--orange)}
+input[type=range]{-webkit-appearance:none;width:100%;height:4px;border-radius:3px;background:var(--surf3);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--navy);border:2.5px solid #FFF;box-shadow:0 1px 6px rgba(0,32,96,0.3);cursor:pointer;transition:transform .12s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.18)}
+.chip{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:var(--surf2);border:1px solid var(--border);border-radius:var(--r);margin-bottom:8px}
+.chip .l{font-size:.80rem;color:var(--text3)}.chip .v{font-family:var(--fm);font-size:.82rem;color:var(--text);font-weight:500}
+.chip.pos .v{color:var(--green)}.chip.neg .v{color:var(--red)}.chip.btc .v{color:var(--orange)}
+.right{flex:1;overflow-y:auto;padding:22px 24px 48px;display:flex;flex-direction:column;gap:20px}
+.right::-webkit-scrollbar{width:5px}.right::-webkit-scrollbar-thumb{background:#C5D4E4;border-radius:2px}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.card{background:var(--surf);border:1px solid var(--border);border-radius:var(--r2);padding:14px 16px;box-shadow:var(--sh)}
+.card.btc-card{background:linear-gradient(135deg,#FFF8F0,#FFF3E0);border-color:rgba(247,147,26,0.3)}
+.ct{font-family:var(--fm);font-size:.62rem;letter-spacing:.09em;text-transform:uppercase;color:var(--text3);margin-bottom:10px}
+.cr{display:flex;align-items:baseline;justify-content:space-between;gap:4px;margin-bottom:4px}
+.st{font-family:var(--fm);font-size:.57rem;padding:2px 5px;border-radius:4px;white-space:nowrap;flex-shrink:0}
+.ta{background:var(--cbg);color:var(--cyan);border:1px solid rgba(0,168,230,0.25)}
+.tb{background:var(--obg);color:var(--orange);border:1px solid rgba(247,147,26,0.25)}
+.tc{background:var(--gbg);color:var(--green);border:1px solid rgba(39,174,96,0.28)}
+.cv{font-family:var(--fm);font-size:.92rem;font-weight:500;color:var(--text);text-align:right}
+.cv.lg{font-size:1.05rem}.cv.cy{color:var(--cyan)}.cv.or{color:var(--orange)}.cv.gr{color:var(--green)}
+.cdiv{height:1px;background:var(--border);margin:5px 0}
+.cdelta{font-family:var(--fm);font-size:.63rem;text-align:right;margin-top:4px;color:var(--text3)}
+.dp{color:#007A52}.dn{color:#C0392B}
+.engine-card{background:linear-gradient(135deg,#002060,#003580);border-radius:var(--r2);padding:18px 20px;box-shadow:var(--sh);color:#FFF}
+.ec-title{font-family:var(--fu);font-size:1.1rem;font-weight:600;color:#FFF;margin-bottom:4px}
+.ec-sub{font-size:.70rem;color:rgba(255,255,255,0.60);margin-bottom:14px}
+.ec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ec-item{background:rgba(255,255,255,0.08);border-radius:8px;padding:10px 12px;border:1px solid rgba(255,255,255,0.10)}
+.ec-label{font-size:.66rem;color:rgba(255,255,255,0.55);font-family:var(--fm);text-transform:uppercase;margin-bottom:4px}
+.ec-val{font-family:var(--fm);font-size:.95rem;font-weight:500;color:#FFF}
+.ec-val.or{color:var(--orange)}.ec-val.cy{color:var(--cyan)}.ec-val.gr{color:#00E5A0}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cb{background:var(--surf);border:1px solid var(--border);border-radius:var(--r2);padding:18px 20px;box-shadow:var(--sh)}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.ctt{font-family:var(--fu);font-weight:600;font-size:1.00rem;color:var(--navy)}
+.cs{font-size:.71rem;color:var(--text3);margin-top:2px}
+.leg{display:flex;gap:14px;flex-wrap:wrap}
+.li{display:flex;align-items:center;gap:5px;font-size:.67rem;color:var(--text2);font-family:var(--fm)}
+.ld{width:8px;height:8px;border-radius:50%;flex-shrink:0}.ls{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.sdiv{display:flex;align-items:center;gap:12px;padding:2px 0}
+.sdiv .sdl{font-family:var(--fm);font-size:.65rem;letter-spacing:.10em;text-transform:uppercase;color:var(--text3);white-space:nowrap}
+.sdiv::before,.sdiv::after{content:'';flex:1;height:1px;background:var(--border2)}
+/* Economic value callout cards */
+.ev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.ev-card{border-radius:var(--r2);padding:16px 18px}
+.ev-card.a{background:var(--surf2);border:2px solid var(--cyan)}
+.ev-card.b{background:#FFF8F0;border:1px solid rgba(247,147,26,0.25)}
+.ev-card.c{background:#F0FFF4;border:1px solid rgba(39,174,96,0.25)}
+.ev-tag{font-family:var(--fm);font-size:.60rem;text-transform:uppercase;letter-spacing:.09em;margin-bottom:6px}
+.ev-total{font-family:var(--fm);font-size:1.7rem;font-weight:700;color:var(--navy)}
+.ev-lines{margin-top:10px;padding-top:10px;display:flex;flex-direction:column;gap:5px}
+.ev-line{display:flex;justify-content:space-between;font-size:.73rem}
+.ev-line .lbl{color:var(--text3)}
+.ev-line .val{font-family:var(--fm);font-weight:500}
+/* Metrics table */
+.tb2{background:var(--surf);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;box-shadow:var(--sh)}
+.thead{display:grid;grid-template-columns:1fr 155px 155px 155px;padding:12px 22px;background:var(--navy)}
+.th{font-family:var(--fm);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,0.55)}
+.th.cy{color:var(--cyan)}.th.or{color:var(--orange)}.th.gr{color:#27AE60}.th.c{text-align:center}
+.tsec{padding:8px 22px;font-family:var(--fm);font-size:.62rem;letter-spacing:.11em;text-transform:uppercase;color:var(--navy);background:var(--surf2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.trow{display:grid;grid-template-columns:1fr 155px 155px 155px;padding:9px 22px;border-bottom:1px solid rgba(0,32,96,0.05);align-items:center;transition:background .1s}
+.trow:hover{background:var(--surf2)}.trow.tot{background:var(--navy);padding:13px 22px;border-top:2px solid var(--cyan)}
+.rl{font-size:.82rem;color:var(--text2)}.tot .rl{color:#FFF;font-weight:600;font-size:.88rem}
+.rv{font-family:var(--fm);font-size:.82rem;color:var(--text);text-align:right}
+.rv.cy{color:var(--cyan)}.rv.or{color:var(--orange)}.rv.gr{color:var(--green)}.rv.re{color:var(--red)}.rv.bg{font-size:.97rem;font-weight:600}.rv.wh{color:#FFF}
+.foot{font-size:.63rem;color:var(--text3);text-align:center;font-family:var(--fm);padding:4px}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(0,20,60,0.72);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:#FFF;border-radius:18px;max-width:780px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 80px rgba(0,20,60,0.35)}
+.modal-box::-webkit-scrollbar{width:4px}.modal-box::-webkit-scrollbar-thumb{background:#C5D4E4;border-radius:2px}
+.modal-hdr{background:var(--navy);border-radius:18px 18px 0 0;padding:24px 28px 20px;position:sticky;top:0;z-index:10}
+.modal-logo{font-family:var(--fu);font-size:1.5rem;font-weight:700;color:#FFF}.modal-logo span{color:var(--cyan)}
+.modal-sub{font-size:.75rem;color:rgba(255,255,255,0.55);margin-top:4px;letter-spacing:.04em;text-transform:uppercase}
+.modal-body{padding:26px 28px 28px}
+.modal-section{margin-bottom:22px}.modal-section:last-child{margin-bottom:0}
+.ms-title{font-family:var(--fu);font-size:1.02rem;font-weight:600;color:var(--navy);margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid var(--cyan)}
+.ms-title.or{border-bottom-color:var(--orange)}
+.modal-p{font-size:.84rem;color:var(--text2);line-height:1.7;margin-bottom:8px}.modal-p:last-child{margin-bottom:0}
+.legend-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.legend-item{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;background:var(--surf2);border-radius:8px;border:1px solid var(--border)}
+.legend-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0;margin-top:2px}
+.legend-lbl{font-size:.78rem;color:var(--text2);line-height:1.5}
+.scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.sc-card{border-radius:10px;padding:12px 14px}
+.sc-card.a{background:#EBF3FB;border:1px solid rgba(0,168,230,0.3)}
+.sc-card.b{background:#FFF8F0;border:1px solid rgba(247,147,26,0.3)}
+.sc-card.c{background:#F0FFF4;border:1px solid rgba(39,174,96,0.3)}
+.sc-lbl{font-family:var(--fm);font-size:.60rem;text-transform:uppercase;letter-spacing:.09em;margin-bottom:5px}
+.sc-lbl.a{color:var(--cyan)}.sc-lbl.b{color:var(--orange)}.sc-lbl.c{color:#27AE60}
+.sc-name{font-weight:700;font-size:.85rem;color:var(--navy);margin-bottom:4px}
+.sc-desc{font-size:.76rem;color:var(--text2);line-height:1.5}
+.modal-footer{background:var(--surf2);border-top:1px solid var(--border);padding:16px 28px;display:flex;justify-content:space-between;align-items:center;border-radius:0 0 18px 18px;position:sticky;bottom:0}
+.modal-tagline{font-size:.75rem;color:var(--text3);font-family:var(--fm);font-style:italic}
+.btn-enter{background:var(--navy);color:#FFF;border:none;padding:12px 28px;border-radius:8px;font-family:var(--fm);font-size:.80rem;font-weight:600;cursor:pointer;letter-spacing:.04em;transition:background .15s}
+.btn-enter:hover{background:#003580}
+.btn-instr{background:rgba(255,255,255,0.12);color:#FFF;border:1px solid rgba(255,255,255,0.28);padding:7px 16px;border-radius:6px;font-family:var(--fm);font-size:.68rem;letter-spacing:.06em;cursor:pointer;transition:all .15s}
+.btn-instr:hover{background:rgba(255,255,255,0.22)}
+
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hl">
+    <div class="logo">Paralel<span>.</span></div>
+    <div class="tag">Bitcoin Accumulation Engine · Commercial Loan Model</div>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <button class="btn-instr" onclick="document.getElementById('intro-modal').style.display='flex'">&#9776; Instructions</button>
+    <div class="bdg">Interactive · v4.0</div>
+    <div class="bdg b">₿ Every Closing = Bitcoin Purchase</div>
+  </div>
+</header>
+<div class="app">
+<aside class="inp">
+  <div style="background:var(--surf2);border:1px solid var(--border2);border-radius:var(--r2);padding:12px 14px;margin-bottom:16px">
+    <div style="font-family:var(--fm);font-size:.60rem;letter-spacing:.10em;text-transform:uppercase;color:var(--navy);font-weight:600;margin-bottom:10px">How to Use This Model</div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;align-items:flex-start;gap:8px;font-size:.75rem;color:var(--text2)"><div style="width:10px;height:10px;background:#FFD700;border:1px solid #CCA800;border-radius:2px;flex-shrink:0;margin-top:2px"></div><span><strong style="color:var(--text)">Sliders</strong> are all inputs. Drag any slider — every chart updates instantly.</span></div>
+      <div style="display:flex;align-items:flex-start;gap:8px;font-size:.75rem;color:var(--text2)"><div style="width:10px;height:10px;background:var(--cyan);border-radius:2px;flex-shrink:0;margin-top:2px"></div><span><strong style="color:var(--text)">Blue</strong> — Scenario A, IO+Balloon. The recommended structure.</span></div>
+      <div style="display:flex;align-items:flex-start;gap:8px;font-size:.75rem;color:var(--text2)"><div style="width:10px;height:10px;background:var(--orange);border-radius:2px;flex-shrink:0;margin-top:2px"></div><span><strong style="color:var(--text)">Orange</strong> — Scenario B, Full Amort. Shown to explain why it fails.</span></div>
+      <div style="display:flex;align-items:flex-start;gap:8px;font-size:.75rem;color:var(--text2)"><div style="width:10px;height:10px;background:#27AE60;border-radius:2px;flex-shrink:0;margin-top:2px"></div><span><strong style="color:var(--text)">Green</strong> — Scenario C, Partial+Balloon. The middle ground.</span></div>
+      <div style="display:flex;align-items:flex-start;gap:8px;font-size:.75rem;color:var(--text2)"><div style="width:10px;height:10px;border-radius:2px;flex-shrink:0;margin-top:2px;background:linear-gradient(90deg,#E74C3C 33%,#F39C12 66%,#27AE60)"></div><span><strong style="color:var(--text)">Thermometer</strong> — shows your rate zone relative to both break-evens.</span></div>
+    </div>
+  </div>
+    <div class="sl"><span class="dot"></span>Property &amp; Loan</div>
+  <div class="ir"><div class="it"><span class="il">Property Value</span><span class="iv" id="vp">$10,000,000</span></div><input type="range" id="sp" min="1000000" max="50000000" step="250000" value="10000000"></div>
+  <div class="ir"><div class="it"><span class="il">Down Payment</span><span class="iv" id="vd">$2,000,000</span></div><input type="range" id="sd" min="250000" max="20000000" step="250000" value="2000000"></div>
+  <div class="chip"><span class="l">Loan to Borrower (calculated)</span><span class="v" id="vloan">$8,000,000</span></div>
+  <div class="chip btc"><span class="l">BTC Deployment at Closing</span><span class="v" id="vbtcdep">= Down Payment</span></div>
+  <div class="sl"><span class="dot"></span>Rate Parameters</div>
+  <div class="ir"><div class="it"><span class="il">Borrower Rate</span><span class="iv" id="vrb">8.50%</span></div><input type="range" id="srb" min="0.050" max="0.150" step="0.005" value="0.085"></div>
+  <div class="ir"><div class="it"><span class="il">Warehouse Rate</span><span class="iv" id="vrw">5.50%</span></div><input type="range" id="srw" min="0.030" max="0.120" step="0.005" value="0.055"></div>
+  <div class="chip"><span class="l">Warehouse Break-Even</span><span class="v" id="vbe">6.88%</span></div>
+  <div class="chip"><span class="l">Opex Break-Even</span><span class="v" id="vbe2">8.38%</span></div>
+  <div class="ir"><div class="it"><span class="il">Origination Fee</span><span class="iv" id="vo">1.00%</span></div><input type="range" id="so" min="0.005" max="0.030" step="0.0025" value="0.010"></div>
+  <div class="sl o"><span class="dot o"></span>Bitcoin Parameters</div>
+  <div class="ir"><div class="it"><span class="il">BTC Starting Price</span><span class="iv o" id="vb0">$85,000</span></div><input type="range" id="sb0" min="10000" max="500000" step="1000" value="85000"></div>
+  <div class="ir"><div class="it"><span class="il">BTC Annual Growth Rate</span><span class="iv o" id="vbg">40%</span></div><input type="range" id="sbg" min="0.05" max="1.50" step="0.05" value="0.40"></div>
+  <div class="sl"><span class="dot"></span>Operating Economics</div>
+  <div class="ir"><div class="it"><span class="il">Monthly Opex — Total Company</span><span class="iv" id="vox">$50,000</span></div><input type="range" id="sox" min="10000" max="200000" step="5000" value="50000"></div>
+  <div class="ir"><div class="it"><span class="il">Number of Active Loans</span><span class="iv" id="vac">5</span></div><input type="range" id="sac" min="1" max="30" step="1" value="5"></div>
+  <div class="chip"><span class="l">Opex Obligation / Loan</span><span class="v" id="vopl">$10,000</span></div>
+  <div class="chip pos"><span class="l">Spread Covers</span><span class="v" id="vcov">$10,000</span></div>
+  <div class="chip neg"><span class="l">From Ops Raise</span><span class="v" id="vdraw2">$0</span></div>
+  <div class="ir"><div class="it"><span class="il">Loans Originated per Year</span><span class="iv" id="vlpy">6</span></div><input type="range" id="slpy" min="1" max="30" step="1" value="6"></div>
+  <div style="height:10px"></div>
+  <div style="background:var(--navy);border-radius:14px;padding:14px 16px;color:#FFF">
+    <div style="font-family:var(--fm);font-size:.61rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,0.50);margin-bottom:10px">Monthly Deal Economics</div>
+    <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.08)"><span style="font-size:.77rem;color:rgba(255,255,255,0.58)">Borrower interest</span><span style="font-family:var(--fm);font-size:.80rem" id="de1">—</span></div>
+    <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.08)"><span style="font-size:.77rem;color:rgba(255,255,255,0.58)">Warehouse cost (full $10M draw)</span><span style="font-family:var(--fm);font-size:.80rem;color:#FF8080" id="de2">—</span></div>
+    <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.08)"><span style="font-size:.77rem;color:rgba(255,255,255,0.58)">Net spread / month</span><span style="font-family:var(--fm);font-size:.80rem" id="de3">—</span></div>
+    <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.08)"><span style="font-size:.77rem;color:rgba(255,255,255,0.58)">Opex / loan</span><span style="font-family:var(--fm);font-size:.80rem;color:#80C0FF" id="de4">—</span></div>
+    <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.08)"><span style="font-size:.77rem;color:rgba(255,255,255,0.58)">DCA from spread</span><span style="font-family:var(--fm);font-size:.80rem;color:var(--orange)" id="de5">—</span></div>
+    <div style="display:flex;justify-content:space-between;padding:5px 0"><span style="font-size:.77rem;color:rgba(255,255,255,0.58)">Total spread — all loans</span><span style="font-family:var(--fm);font-size:.80rem;color:#00E5A0" id="de7">—</span></div>
+  </div>
+</aside>
+
+<main class="right">
+
+  <!-- ENGINE CARD -->
+  <div class="engine-card">
+    <div class="ec-title">₿ Paralel is a Bitcoin Accumulation Engine</div>
+    <div class="ec-sub">Every loan closing deploys the down payment into Bitcoin. Spread covers operations. Bitcoin is never sold.</div>
+    <div class="ec-grid">
+      <div class="ec-item"><div class="ec-label">BTC per New Loan</div><div class="ec-val or" id="ec1">—</div></div>
+      <div class="ec-item"><div class="ec-label">Annual BTC (originations)</div><div class="ec-val or" id="ec2">—</div></div>
+      <div class="ec-item"><div class="ec-label">BTC Y10 Portfolio ($)</div><div class="ec-val or" id="ec3">—</div></div>
+      <div class="ec-item"><div class="ec-label">Break-Even Rate</div><div class="ec-val cy" id="ec4">—</div></div>
+      <div class="ec-item"><div class="ec-label">Total Company Spread/mo</div><div class="ec-val gr" id="ec5">—</div></div>
+      <div class="ec-item"><div class="ec-label">Return Multiple (BTC)</div><div class="ec-val or" id="ec6">—</div></div>
+    </div>
+  </div>
+
+  <!-- THERMOMETER -->
+  <div class="cb" style="padding:16px 22px 14px">
+    <div class="ch" style="margin-bottom:12px">
+      <div><div class="ctt">Rate Break-Even Thermometer</div><div class="cs">Live — moves with all rate and opex inputs</div></div>
+      <div style="display:flex;gap:16px">
+        <div class="li"><div style="width:12px;height:10px;background:#E74C3C;border-radius:2px"></div><span>Negative spread</span></div>
+        <div class="li"><div style="width:12px;height:10px;background:#E67E22;border-radius:2px"></div><span>Ops raise needed</span></div>
+        <div class="li"><div style="width:12px;height:10px;background:#27AE60;border-radius:2px"></div><span>Self-funded + DCA</span></div>
+      </div>
+    </div>
+    <div style="position:relative;height:44px;margin:0 8px 28px">
+      <div id="thermo-bar" style="position:relative;height:28px;border-radius:6px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,0.12)"></div>
+      <div id="thermo-labels" style="position:relative;height:16px;margin-top:2px"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+      <div style="background:var(--surf2);border-radius:8px;padding:10px 12px;border:1px solid var(--border)">
+        <div style="font-family:var(--fm);font-size:.60rem;text-transform:uppercase;color:var(--text3);margin-bottom:3px">Current Rate</div>
+        <div style="font-family:var(--fm);font-size:1.1rem;font-weight:600;color:var(--navy)" id="th-cur">—</div>
+      </div>
+      <div style="background:var(--surf2);border-radius:8px;padding:10px 12px;border:1px solid var(--border)">
+        <div style="font-family:var(--fm);font-size:.60rem;text-transform:uppercase;color:var(--text3);margin-bottom:3px">Warehouse Break-Even</div>
+        <div style="font-family:var(--fm);font-size:1.1rem;font-weight:600" id="th-be1">—</div>
+        <div style="font-size:.65rem;color:var(--text3);margin-top:2px">Spread = $0</div>
+      </div>
+      <div style="background:var(--surf2);border-radius:8px;padding:10px 12px;border:1px solid var(--border)">
+        <div style="font-family:var(--fm);font-size:.60rem;text-transform:uppercase;color:var(--text3);margin-bottom:3px">Opex Break-Even</div>
+        <div style="font-family:var(--fm);font-size:1.1rem;font-weight:600" id="th-be2">—</div>
+        <div style="font-size:.65rem;color:var(--text3);margin-top:2px">Opex fully covered</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY CARDS -->
+  <div class="cards">
+    <div class="card"><div class="ct">Origination Fee</div><div class="cr"><span class="st ta">IO+Balloon</span><span class="cv" id="c1a">—</span></div><div class="cdiv"></div><div class="cr"><span class="st tb">Full Amort.</span><span class="cv" id="c1b">—</span></div><div class="cdiv"></div><div class="cr"><span class="st tc">Partial+Balloon</span><span class="cv" id="c1c">—</span></div><div class="cdelta" id="c1d" style="color:var(--text3)">— same for all</div></div>
+    <div class="card"><div class="ct">Total Net Spread · 10 Yrs</div><div class="cr"><span class="st ta">IO+Balloon</span><span class="cv cy" id="c2a">—</span></div><div class="cdiv"></div><div class="cr"><span class="st tb">Full Amort.</span><span class="cv" id="c2b">—</span></div><div class="cdiv"></div><div class="cr"><span class="st tc">Partial+Balloon</span><span class="cv gr" id="c2c">—</span></div><div class="cdelta" id="c2d">—</div></div>
+    <div class="card"><div class="ct">Ops Draw from Raise · 10 Yrs</div><div class="cr"><span class="st ta">IO+Balloon</span><span class="cv" id="c3a">—</span></div><div class="cdiv"></div><div class="cr"><span class="st tb">Full Amort.</span><span class="cv" id="c3b">—</span></div><div class="cdiv"></div><div class="cr"><span class="st tc">Partial+Balloon</span><span class="cv" id="c3c">—</span></div><div class="cdelta" id="c3d">—</div></div>
+    <div class="card"><div class="ct">BTC Portfolio · Year 10</div><div class="cr"><span class="st ta">IO+Balloon</span><span class="cv lg cy" id="c4a">—</span></div><div class="cdiv"></div><div class="cr"><span class="st tb">Full Amort.</span><span class="cv lg or" id="c4b">—</span></div><div class="cdiv"></div><div class="cr"><span class="st tc">Partial+Balloon</span><span class="cv lg gr" id="c4c">—</span></div><div class="cdelta dp" id="c4d">—</div></div>
+    <div class="card btc-card"><div class="ct" style="color:var(--orange)">BTC Return Multiple</div><div style="text-align:center;padding:6px 0 3px"><div style="font-family:var(--fu);font-size:2.1rem;font-weight:700;color:var(--orange)" id="cmult">—</div><div style="font-size:.70rem;color:var(--text3);margin-top:2px">on BTC deployment</div></div><div class="cdelta" id="cmults" style="text-align:center;color:var(--text3)">—</div></div>
+  </div>
+
+  <!-- CHART 1: BTC PORTFOLIO -->
+  <div class="cb">
+    <div class="ch">
+      <div><div class="ctt">Bitcoin Portfolio Value — Year 0 to Year 10</div><div class="cs">Spread DCA BTC valued at each year-end price · Bitcoin growth compounds both the units and the price</div></div>
+      <div class="leg"><div class="li"><div class="ld" style="background:var(--cyan)"></div>A — IO</div><div class="li"><div class="ld" style="background:var(--orange)"></div>B — Full Amort.</div><div class="li"><div class="ld" style="background:#27AE60"></div>C — Partial+Balloon</div></div>
+    </div>
+    <canvas id="chp" height="160"></canvas>
+  </div>
+
+  <div class="sdiv"><span class="sdl">Interest Income Analysis</span></div>
+  <div class="r2">
+    <div class="cb"><div class="ch"><div><div class="ctt">Scenario A — Annual Interest Allocation</div><div class="cs">IO keeps all bands constant — $56,667/mo throughout</div></div><div class="leg"><div class="li"><div class="ls" style="background:#8AB4C8"></div>Warehouse</div><div class="li"><div class="ls" style="background:var(--cyan)"></div>Opex</div><div class="li"><div class="ls" style="background:var(--orange)"></div>DCA</div></div></div><canvas id="chia" height="190"></canvas></div>
+    <div class="cb"><div class="ch"><div><div class="ctt">Scenario B — Annual Interest Allocation</div><div class="cs">All bands shrink as principal amortizes</div></div><div class="leg"><div class="li"><div class="ls" style="background:#8AB4C8"></div>Warehouse</div><div class="li"><div class="ls" style="background:var(--cyan)"></div>Opex</div><div class="li"><div class="ls" style="background:var(--orange)"></div>DCA</div></div></div><canvas id="chib" height="190"></canvas></div>
+  </div>
+
+  <div class="sdiv"><span class="sdl">Bitcoin Balance Sheet &amp; Company Cash Flow</span></div>
+  <div class="r2">
+    <div class="cb">
+      <div class="ch">
+        <div><div class="ctt">Paralel BTC Portfolio Dollar Value by Year</div><div class="cs">Origination BTC (each closing) + spread DCA BTC · valued at each year-end BTC price · growth amplifies both</div></div>
+        <div class="leg"><div class="li"><div class="ls" style="background:var(--orange)"></div>Origination BTC ($)</div><div class="li"><div class="ls" style="background:#FFB830"></div>Spread DCA BTC ($)</div></div>
+      </div>
+      <canvas id="chorig" height="190"></canvas>
+    </div>
+    <div class="cb">
+      <div class="ch">
+        <div><div class="ctt">Company Cash Flow — Total Spread vs Opex</div><div class="cs">Adjust active loans slider to see self-funding threshold · IO scenario shown</div></div>
+        <div class="leg"><div class="li"><div class="ls" style="background:var(--cyan)"></div>Total Spread (all loans)</div><div class="li"><div class="ls" style="background:#27AE60"></div>Surplus after opex</div><div class="li"><div class="ld" style="background:#E74C3C"></div>Opex line</div></div>
+      </div>
+      <canvas id="chs" height="190"></canvas>
+    </div>
+  </div>
+
+  <div class="sdiv"><span class="sdl">10-Year Total Economic Value — Where the Money Comes From</span></div>
+
+  <!-- DOMINANT ECONOMIC VALUE SECTION -->
+  <div class="cb" style="padding:22px 24px">
+    <div class="ch" style="margin-bottom:18px">
+      <div><div class="ctt" style="font-size:1.12rem">Total 10-Year Return to Paralel · Three Revenue Streams</div><div class="cs" style="margin-top:3px">All figures USD · BTC portfolio valued at assumed Year 10 price · Scenario A is the optimal structure</div></div>
+      <div class="leg"><div class="li"><div class="ls" style="background:#00A86B"></div>Origination Fees</div><div class="li"><div class="ls" style="background:var(--cyan)"></div>Net Interest Spread</div><div class="li"><div class="ls" style="background:var(--orange)"></div>Bitcoin Portfolio</div></div>
+    </div>
+    <div class="ev-grid">
+      <div class="ev-card a">
+        <div class="ev-tag" style="color:var(--cyan)">★ Scenario A · IO + Balloon</div>
+        <div class="ev-total" id="ev-total-a">—</div>
+        <div class="ev-lines" style="border-top:1px solid var(--border)">
+          <div class="ev-line"><span class="lbl">Origination Fees</span><span class="val" style="color:#00A86B" id="ev-fee-a">—</span></div>
+          <div class="ev-line"><span class="lbl">Net Spread (10yr)</span><span class="val" style="color:var(--cyan)" id="ev-sprd-a">—</span></div>
+          <div class="ev-line"><span class="lbl">BTC Portfolio</span><span class="val" style="color:var(--orange)" id="ev-btc-a">—</span></div>
+        </div>
+      </div>
+      <div class="ev-card b">
+        <div class="ev-tag" style="color:var(--text3)">Scenario B · Full Amortization</div>
+        <div class="ev-total" id="ev-total-b">—</div>
+        <div class="ev-lines" style="border-top:1px solid rgba(247,147,26,0.2)">
+          <div class="ev-line"><span class="lbl">Origination Fees</span><span class="val" style="color:#00A86B" id="ev-fee-b">—</span></div>
+          <div class="ev-line"><span class="lbl">Net Spread (10yr)</span><span class="val" style="color:var(--red)" id="ev-sprd-b">—</span></div>
+          <div class="ev-line"><span class="lbl">BTC Portfolio</span><span class="val" style="color:var(--orange)" id="ev-btc-b">—</span></div>
+        </div>
+      </div>
+      <div class="ev-card c">
+        <div class="ev-tag" style="color:#27AE60">Scenario C · Partial + Balloon</div>
+        <div class="ev-total" id="ev-total-c">—</div>
+        <div class="ev-lines" style="border-top:1px solid rgba(39,174,96,0.2)">
+          <div class="ev-line"><span class="lbl">Origination Fees</span><span class="val" style="color:#00A86B" id="ev-fee-c">—</span></div>
+          <div class="ev-line"><span class="lbl">Net Spread (10yr)</span><span class="val" style="color:#27AE60" id="ev-sprd-c">—</span></div>
+          <div class="ev-line"><span class="lbl">BTC Portfolio</span><span class="val" style="color:var(--orange)" id="ev-btc-c">—</span></div>
+        </div>
+      </div>
+    </div>
+    <canvas id="chbk" height="120"></canvas>
+  </div>
+
+  <div class="r2">
+    <div class="cb"><div class="ch"><div><div class="ctt">BTC Accumulation by Source</div><div class="cs">Closing purchase vs spread DCA per loan · 3 scenarios</div></div><div class="leg"><div class="li"><div class="ls" style="background:var(--orange)"></div>At Closing</div><div class="li"><div class="ls" style="background:#FFB830"></div>Via DCA</div></div></div><canvas id="chu" height="190"></canvas></div>
+    <div class="cb"><div class="ch"><div><div class="ctt">Monthly Net Spread — All 3 Scenarios</div><div class="cs">IO flat · Full amort. negative after M34 · Partial always positive</div></div><div class="leg"><div class="li"><div class="ld" style="background:var(--cyan)"></div>A-IO</div><div class="li"><div class="ld" style="background:var(--orange)"></div>B-Full</div><div class="li"><div class="ld" style="background:#27AE60"></div>C-Partial</div></div></div><canvas id="chbl" height="190"></canvas></div>
+  </div>
+
+  <div class="sdiv"><span class="sdl">Full Metrics</span></div>
+  <div class="tb2">
+    <div class="thead"><div class="th">Metric</div><div class="th cy c">A · IO + Balloon</div><div class="th or c">B · Full Amort.</div><div class="th gr c">C · Partial+Balloon</div></div>
+    <div class="tsec">Monthly Deal Economics (Month 1)</div>
+    <div class="trow"><span class="rl">Monthly Borrower Interest</span><span class="rv" id="t1a">—</span><span class="rv" id="t1b">—</span><span class="rv" id="t1c">—</span></div>
+    <div class="trow"><span class="rl">Monthly Warehouse Cost (Fixed $10M)</span><span class="rv re" id="t2a">—</span><span class="rv re" id="t2b">—</span><span class="rv re" id="t2c">—</span></div>
+    <div class="trow"><span class="rl">Monthly Net Spread</span><span class="rv cy" id="t3a">—</span><span class="rv" id="t3b">—</span><span class="rv gr" id="t3c">—</span></div>
+    <div class="trow"><span class="rl">Opex Per Loan / Month</span><span class="rv" id="t4a">—</span><span class="rv" id="t4b">—</span><span class="rv" id="t4c">—</span></div>
+    <div class="trow"><span class="rl">DCA from Spread (Month 1)</span><span class="rv" id="t5a">—</span><span class="rv" id="t5b">—</span><span class="rv" id="t5c">—</span></div>
+    <div class="trow"><span class="rl">Total Spread — All Active Loans / Month</span><span class="rv cy" id="t6a">—</span><span class="rv" id="t6b">—</span><span class="rv gr" id="t6c">—</span></div>
+    <div class="tsec">Bitcoin Balance Sheet (Per Loan · Spread DCA · 10 Years)</div>
+    <div class="trow"><span class="rl">BTC Deployed at Closing</span><span class="rv or" id="t7a">—</span><span class="rv or" id="t7b">—</span><span class="rv or" id="t7c">—</span></div>
+    <div class="trow"><span class="rl">BTC Starting Price</span><span class="rv" id="t8a">—</span><span class="rv" id="t8b">—</span><span class="rv" id="t8c">—</span></div>
+    <div class="trow"><span class="rl">BTC Units at Closing</span><span class="rv or" id="t9a">—</span><span class="rv or" id="t9b">—</span><span class="rv or" id="t9c">—</span></div>
+    <div class="trow"><span class="rl">BTC Price at Year 10</span><span class="rv" id="t10a">—</span><span class="rv" id="t10b">—</span><span class="rv" id="t10c">—</span></div>
+    <div class="trow"><span class="rl">Total BTC Units at Year 10</span><span class="rv or" id="t11a">—</span><span class="rv or" id="t11b">—</span><span class="rv or" id="t11c">—</span></div>
+    <div class="trow"><span class="rl">BTC Portfolio Value at Year 10</span><span class="rv cy" id="t12a">—</span><span class="rv or" id="t12b">—</span><span class="rv gr" id="t12c">—</span></div>
+    <div class="trow"><span class="rl">BTC Appreciation on Deployed Capital</span><span class="rv" id="t13a">—</span><span class="rv" id="t13b">—</span><span class="rv" id="t13c">—</span></div>
+    <div class="trow"><span class="rl">Return Multiple on BTC Deployment</span><span class="rv cy" id="t14a">—</span><span class="rv or" id="t14b">—</span><span class="rv gr" id="t14c">—</span></div>
+    <div class="tsec">Origination Bitcoin Engine (Company Level)</div>
+    <div class="trow"><span class="rl">BTC Deployment per Closing</span><span class="rv or" id="t15a">—</span><span class="rv or" id="t15b">—</span><span class="rv or" id="t15c">—</span></div>
+    <div class="trow"><span class="rl">Loans Originated per Year</span><span class="rv" id="t16a">—</span><span class="rv" id="t16b">—</span><span class="rv" id="t16c">—</span></div>
+    <div class="trow"><span class="rl">BTC Portfolio — Originations Only (Year 10 $)</span><span class="rv or" id="t17a">—</span><span class="rv or" id="t17b">—</span><span class="rv or" id="t17c">—</span></div>
+    <div class="tsec">10-Year Income &amp; Cost Summary</div>
+    <div class="trow"><span class="rl">Origination Fee (One-Time)</span><span class="rv" id="t18a">—</span><span class="rv" id="t18b">—</span><span class="rv" id="t18c">—</span></div>
+    <div class="trow"><span class="rl">Total Borrower Interest (10yr)</span><span class="rv" id="t19a">—</span><span class="rv" id="t19b">—</span><span class="rv" id="t19c">—</span></div>
+    <div class="trow"><span class="rl">Total Warehouse Cost (10yr)</span><span class="rv re" id="t20a">—</span><span class="rv re" id="t20b">—</span><span class="rv re" id="t20c">—</span></div>
+    <div class="trow"><span class="rl">Total Net Spread (10yr)</span><span class="rv cy" id="t21a">—</span><span class="rv" id="t21b">—</span><span class="rv gr" id="t21c">—</span></div>
+    <div class="trow"><span class="rl">Total Ops Draw from Raise (10yr)</span><span class="rv" id="t22a">—</span><span class="rv" id="t22b">—</span><span class="rv" id="t22c">—</span></div>
+    <div class="trow tot" style="grid-template-columns:1fr 155px 155px 155px"><span class="rl">TOTAL ECONOMIC VALUE</span><span class="rv bg wh" id="t23a">—</span><span class="rv bg wh" id="t23b">—</span><span class="rv bg wh" id="t23c">—</span></div>
+  </div>
+
+  <div class="foot">Paralel is a Bitcoin Accumulation Engine · Warehouse always on full $10M draw · Bitcoin never sold · Operations funded by Raise 1 until self-funding · All inputs modifiable</div>
+</main>
+</div>
+
+<script>
+const f$=v=>'$'+Math.round(v).toLocaleString('en-US');
+const fM=v=>{const a=Math.abs(v);const sign=v<0?'-':'';if(a>=1e6)return sign+'$'+(a/1e6).toFixed(2)+'M';return (v<0?'-':'')+f$(Math.abs(v))};
+const fP=v=>(v*100).toFixed(2)+'%';const fR=v=>(v*100).toFixed(0)+'%';
+const fB=v=>v.toFixed(5)+' BTC';const fX=v=>v.toFixed(1)+'x';
+const s=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+
+function model(p){
+  const{prop,down,rb,rw,b0,bg,ox,ac,lpy,op}=p;
+  const loan=prop-down,whs=prop,orig=op*loan,n=120,mr=rb/12;
+  const whs_mo=whs*rw/12;
+  const int_mo_a=loan*rb/12;
+  const net_mo_a=int_mo_a-whs_mo;
+  const opl=ox/ac;
+  const dca_mo_a=Math.max(0,net_mo_a-opl);
+  const draw_mo_a=Math.max(0,opl-net_mo_a);
+  const be_whs=whs*rw/loan;
+  const be_opex=be_whs+(opl*12/loan);
+
+  function runA(){
+    const initU=down/b0;let cum=initU;
+    let tI=0,tW=0,tS=0,tD=0,tDraw=0;
+    const yp=[{y:0,p:down}],mo=[],aW=[],aO=[],aD=[];
+    for(let yr=1;yr<=10;yr++){
+      let yw=0,yo=0,yd=0;
+      for(let m2=1;m2<=12;m2++){
+        const m=(yr-1)*12+m2,px=b0*Math.pow(1+bg/12,m);
+        const dca=Math.max(0,net_mo_a-opl),draw=Math.max(0,opl-net_mo_a);
+        cum+=px>0?dca/px:0;
+        tI+=int_mo_a;tW+=whs_mo;tS+=net_mo_a;tD+=dca;tDraw+=draw;
+        yw+=whs_mo;yo+=Math.min(Math.max(0,net_mo_a),opl);yd+=dca;
+        mo.push({m,spd:net_mo_a,dca,px,cum,port:cum*px});
+      }
+      const l=mo[mo.length-1];
+      yp.push({y:yr,p:l.port,cum,px:l.px});
+      aW.push(yw);aO.push(yo);aD.push(yd);
+    }
+    const l=mo[119];
+    return{orig,tI,tW,tS,tD,tDraw,initU,dcaU:cum-initU,cum,pxM:l.px,port:l.port,app:l.port-down,ev:orig+tS+l.port,mult:l.port/down,yp,mo,aW,aO,aD};
+  }
+
+  function runB(){
+    const pmt=mr>0?loan*mr*Math.pow(1+mr,n)/(Math.pow(1+mr,n)-1):loan/n;
+    const initU=down/b0;let cum=initU,bal=loan;
+    let tI=0,tW=0,tS=0,tD=0,tDraw=0;
+    const yp=[{y:0,p:down}],mo=[],aW=[],aO=[],aD=[];
+    for(let yr=1;yr<=10;yr++){
+      let yw=0,yo=0,yd=0;
+      for(let m2=1;m2<=12;m2++){
+        const m=(yr-1)*12+m2,px=b0*Math.pow(1+bg/12,m),beg=bal;
+        const int=beg*rb/12,prin=pmt-int;bal=Math.max(0,beg-prin);
+        const spd=int-whs_mo,dca=Math.max(0,spd-opl),draw=Math.max(0,opl-spd);
+        cum+=px>0?dca/px:0;tI+=int;tW+=whs_mo;tS+=spd;tD+=dca;tDraw+=draw;
+        yw+=whs_mo;yo+=Math.min(Math.max(0,spd),opl);yd+=dca;
+        mo.push({m,spd,dca,draw,px,cum,port:cum*px,bal});
+      }
+      const l=mo[mo.length-1];
+      yp.push({y:yr,p:l.port,cum,px:l.px});
+      aW.push(yw);aO.push(yo);aD.push(yd);
+    }
+    const l=mo[119];
+    return{orig,tI,tW,tS,tD,tDraw,initU,dcaU:cum-initU,cum,pxM:l.px,port:l.port,app:l.port-down,ev:orig+tS+l.port,mult:l.port/down,yp,mo,aW,aO,aD};
+  }
+
+  function runC(){
+    const pmt30=mr>0?loan*mr*Math.pow(1+mr,360)/(Math.pow(1+mr,360)-1):loan/360;
+    const initU=down/b0;let cum=initU,bal=loan;
+    let tI=0,tW=0,tS=0,tD=0,tDraw=0;
+    const yp=[{y:0,p:down}],mo=[],aW=[],aO=[],aD=[];
+    for(let yr=1;yr<=10;yr++){
+      let yw=0,yo=0,yd=0;
+      for(let m2=1;m2<=12;m2++){
+        const m=(yr-1)*12+m2,px=b0*Math.pow(1+bg/12,m),beg=bal;
+        const int=beg*rb/12,prin=pmt30-int;bal=Math.max(0,beg-prin);
+        const whsb=down+beg,wc=whsb*rw/12,spd=int-wc;
+        const dca=Math.max(0,spd-opl),draw=Math.max(0,opl-spd),u=px>0?dca/px:0;
+        cum+=u;tI+=int;tW+=wc;tS+=spd;tD+=dca;tDraw+=draw;
+        yw+=wc;yo+=Math.min(Math.max(0,spd),opl);yd+=dca;
+        mo.push({m,spd,dca,draw,px,u,cum,port:cum*px,bal});
+      }
+      const l=mo[mo.length-1];
+      yp.push({y:yr,p:l.port,cum,px:l.px,bal:l.bal});
+      aW.push(yw);aO.push(yo);aD.push(yd);
+    }
+    const l=mo[119];
+    return{orig,tI,tW,tS,tD,tDraw,initU,dcaU:cum-initU,cum,pxM:l.px,port:l.port,app:l.port-down,ev:orig+tS+l.port,mult:l.port/down,balloon:l.bal,yp,mo,aW,aO,aD};
+  }
+
+  // Origination BTC: each year lpy loans each buy down/price BTC
+  // Portfolio value = cumulative units x current year-end price
+  const origBTC=[];let cumOrig=0;
+  for(let yr=1;yr<=10;yr++){
+    const px=b0*Math.pow(1+bg,yr);
+    cumOrig+=lpy*down/px;
+    origBTC.push({yr,px,cumOrig,portVal:cumOrig*px});
+  }
+
+  // Company-level annual cash flows (IO scenario, scales with active loans)
+  const coYears=[];
+  for(let yr=1;yr<=10;yr++){
+    const ann_spread=Math.max(0,net_mo_a)*ac*12;
+    const ann_opex=ox*12;
+    coYears.push({yr,ann_spread,ann_opex,surplus:Math.max(0,ann_spread-ann_opex)});
+  }
+
+  return{loan,whs,whs_mo,int_mo_a,net_mo_a,opl,dca_mo_a,draw_mo_a,orig,be_whs,be_opex,down,b0,bg,lpy,ac,ox,A:runA(),B:runB(),C:runC(),origBTC,coYears};
+}
+
+// Chart defaults
+Chart.defaults.color='#7A90A8';Chart.defaults.borderColor='rgba(0,32,96,0.07)';
+Chart.defaults.font.family="'JetBrains Mono',monospace";Chart.defaults.font.size=10;
+const CY='#00A8E6',OR='#F7931A',GD='#FFB830',NV='#002060',GR='#8AB4C8',GN='#27AE60';
+const TT={backgroundColor:'#FFFFFF',borderColor:'rgba(0,32,96,0.18)',borderWidth:1,titleColor:'#0D1E35',bodyColor:'#3D5470',titleFont:{family:"'JetBrains Mono',monospace",size:10,weight:600},bodyFont:{family:"'JetBrains Mono',monospace",size:10},padding:10};
+const GD2={color:'rgba(0,32,96,0.06)'};const TX={font:{size:9},color:'#9AAFC0'};
+
+const chp=new Chart(document.getElementById('chp').getContext('2d'),{type:'line',data:{labels:['Y0','Y1','Y2','Y3','Y4','Y5','Y6','Y7','Y8','Y9','Y10'],datasets:[
+  {label:'A-IO',data:[],borderColor:CY,borderWidth:2.5,fill:false,tension:.35,pointRadius:4,pointBackgroundColor:CY,pointBorderColor:'#FFF',pointBorderWidth:2},
+  {label:'B-Full Amort',data:[],borderColor:OR,borderWidth:2,fill:false,tension:.35,pointRadius:4,pointBackgroundColor:OR,pointBorderColor:'#FFF',pointBorderWidth:2,borderDash:[5,3]},
+  {label:'C-Partial',data:[],borderColor:GN,borderWidth:2.5,fill:false,tension:.35,pointRadius:4,pointBackgroundColor:GN,pointBorderColor:'#FFF',pointBorderWidth:2}
+]},options:{responsive:true,maintainAspectRatio:true,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{...TT,callbacks:{label:c=>' '+c.dataset.label+': '+fM(c.parsed.y)}}},scales:{x:{grid:GD2,ticks:TX},y:{grid:GD2,ticks:{...TX,callback:fM}}}}});
+
+const chia=new Chart(document.getElementById('chia').getContext('2d'),{type:'bar',data:{labels:['Y1','Y2','Y3','Y4','Y5','Y6','Y7','Y8','Y9','Y10'],datasets:[{label:'Warehouse',data:[],backgroundColor:'rgba(138,180,200,0.75)',borderRadius:0},{label:'Opex',data:[],backgroundColor:'rgba(0,168,230,0.72)',borderRadius:0},{label:'DCA',data:[],backgroundColor:'rgba(247,147,26,0.85)',borderRadius:{topLeft:4,topRight:4}}]},options:{responsive:true,maintainAspectRatio:true,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{...TT,callbacks:{label:c=>' '+c.dataset.label+': '+f$(c.parsed.y)}}},scales:{x:{stacked:true,grid:{display:false},ticks:TX},y:{stacked:true,grid:GD2,ticks:{...TX,callback:fM}}}}});
+
+const chib=new Chart(document.getElementById('chib').getContext('2d'),{type:'bar',data:{labels:['Y1','Y2','Y3','Y4','Y5','Y6','Y7','Y8','Y9','Y10'],datasets:[{label:'Warehouse',data:[],backgroundColor:'rgba(138,180,200,0.75)',borderRadius:0},{label:'Opex',data:[],backgroundColor:'rgba(0,168,230,0.72)',borderRadius:0},{label:'DCA',data:[],backgroundColor:'rgba(247,147,26,0.85)',borderRadius:{topLeft:4,topRight:4}}]},options:{responsive:true,maintainAspectRatio:true,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{...TT,callbacks:{label:c=>' '+c.dataset.label+': '+f$(c.parsed.y)}}},scales:{x:{stacked:true,grid:{display:false},ticks:TX},y:{stacked:true,grid:GD2,ticks:{...TX,callback:fM}}}}});
+
+// chorig: stacked bar — origination portfolio $ + spread DCA portfolio $ by year
+const chorig=new Chart(document.getElementById('chorig').getContext('2d'),{type:'bar',data:{labels:['Y1','Y2','Y3','Y4','Y5','Y6','Y7','Y8','Y9','Y10'],datasets:[
+  {label:'Origination BTC ($)',data:[],backgroundColor:'rgba(247,147,26,0.80)',borderRadius:0},
+  {label:'Spread DCA BTC ($)',data:[],backgroundColor:'rgba(255,184,48,0.70)',borderRadius:{topLeft:4,topRight:4}}
+]},options:{responsive:true,maintainAspectRatio:true,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{...TT,callbacks:{label:c=>' '+c.dataset.label+': '+fM(c.parsed.y)}}},scales:{x:{stacked:true,grid:{display:false},ticks:TX},y:{stacked:true,grid:GD2,ticks:{...TX,callback:fM}}}}});
+
+// chs: company cash flow bar — total spread + surplus vs opex
+const chs=new Chart(document.getElementById('chs').getContext('2d'),{type:'bar',data:{labels:['Y1','Y2','Y3','Y4','Y5','Y6','Y7','Y8','Y9','Y10'],datasets:[
+  {label:'Total Spread',data:[],backgroundColor:'rgba(0,168,230,0.55)',borderRadius:0},
+  {label:'Surplus after Opex',data:[],backgroundColor:'rgba(39,174,96,0.65)',borderRadius:{topLeft:4,topRight:4}}
+]},options:{responsive:true,maintainAspectRatio:true,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{...TT,callbacks:{label:c=>' '+c.dataset.label+': '+fM(c.parsed.y)}}},scales:{x:{stacked:false,grid:{display:false},ticks:TX},y:{stacked:false,grid:GD2,ticks:{...TX,callback:fM}}}}});
+
+// chbk: economic value stacked horizontal bar — 3 scenarios
+const chbk=new Chart(document.getElementById('chbk').getContext('2d'),{type:'bar',data:{labels:['A — IO+Balloon','B — Full Amort.','C — Partial+Balloon'],datasets:[
+  {label:'Origination Fees',data:[],backgroundColor:'rgba(0,168,107,0.85)',borderRadius:0},
+  {label:'Net Interest Spread',data:[],backgroundColor:'rgba(0,168,230,0.80)',borderRadius:0},
+  {label:'Bitcoin Portfolio',data:[],backgroundColor:'rgba(247,147,26,0.88)',borderRadius:{topRight:6,bottomRight:6}}
+]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:true,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{...TT,callbacks:{label:c=>' '+c.dataset.label+': '+fM(c.parsed.x)}}},scales:{x:{stacked:true,grid:GD2,ticks:{...TX,callback:fM}},y:{stacked:true,grid:{display:false},ticks:{...TX,font:{size:10}}}}}});
+
+// chu: BTC accumulation stacked bar — 3 scenarios
+const chu=new Chart(document.getElementById('chu').getContext('2d'),{type:'bar',data:{labels:['A — IO','B — Full Amort.','C — Partial+Balloon'],datasets:[
+  {label:'BTC at Closing',data:[],backgroundColor:OR,borderRadius:0},
+  {label:'BTC via DCA',data:[],backgroundColor:GD,borderRadius:{topLeft:5,topRight:5}}
+]},options:{responsive:true,maintainAspectRatio:true,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{...TT,callbacks:{label:c=>' '+c.dataset.label+': '+c.parsed.y.toFixed(5)+' BTC'}}},scales:{x:{stacked:true,grid:{display:false},ticks:TX},y:{stacked:true,grid:GD2,ticks:{...TX,callback:v=>v.toFixed(2)+' B'}}}}});
+
+// chbl: monthly net spread line — 3 scenarios
+const chbl=new Chart(document.getElementById('chbl').getContext('2d'),{type:'line',data:{labels:Array.from({length:120},(_,i)=>i+1),datasets:[
+  {label:'A-IO',data:[],borderColor:CY,borderWidth:2,fill:false,tension:.05,pointRadius:0},
+  {label:'B-Full Amort',data:[],borderColor:OR,borderWidth:1.5,fill:false,tension:.05,pointRadius:0,borderDash:[5,3]},
+  {label:'C-Partial',data:[],borderColor:GN,borderWidth:2,fill:false,tension:.05,pointRadius:0}
+]},options:{responsive:true,maintainAspectRatio:true,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{...TT,callbacks:{title:i=>'Month '+i[0].label,label:c=>' '+c.dataset.label+': '+f$(c.parsed.y)}}},scales:{x:{grid:GD2,ticks:{...TX,maxTicksLimit:11,callback:(v,i)=>i%12===0?'Y'+(i/12):''}},y:{grid:GD2,ticks:{...TX,callback:f$}}}}});
+
+function update(){
+  const p={
+    prop:+document.getElementById('sp').value,down:+document.getElementById('sd').value,
+    rb:+document.getElementById('srb').value,rw:+document.getElementById('srw').value,
+    b0:+document.getElementById('sb0').value,bg:+document.getElementById('sbg').value,
+    ox:+document.getElementById('sox').value,ac:+document.getElementById('sac').value,
+    lpy:+document.getElementById('slpy').value,op:+document.getElementById('so').value
+  };
+  p.down=Math.min(p.down,p.prop*0.95);
+  const r=model(p);
+  const{A,B,C,loan,whs_mo,int_mo_a,net_mo_a,opl,dca_mo_a,draw_mo_a,orig,be_whs,be_opex,down,origBTC,coYears}=r;
+  const{rb,rw,b0,bg,ox,ac,lpy}=p;
+
+  // Input labels
+  s('vp',f$(p.prop));s('vd',f$(p.down));s('vloan',f$(loan));s('vbtcdep',f$(p.down));
+  s('vrb',fP(rb));s('vrw',fP(rw));s('vbe',fP(be_whs));s('vbe2',fP(be_opex));s('vo',fP(p.op));
+  s('vb0',f$(b0));s('vbg',fR(bg));s('vox',f$(ox));s('vac',ac+'');s('vopl',f$(opl));s('vlpy',lpy+'');
+
+  // Opex coverage chips
+  const covered=Math.min(Math.max(0,net_mo_a),opl);
+  const fromRaise=Math.max(0,opl-net_mo_a);
+  const covEl=document.getElementById('vcov');const drEl=document.getElementById('vdraw2');
+  if(covEl){covEl.textContent=f$(covered);covEl.parentElement.className='chip '+(covered>=opl?'pos':'');}
+  if(drEl){drEl.textContent=f$(fromRaise);drEl.parentElement.className='chip '+(fromRaise>0?'neg':'pos');}
+
+  // Deal sidebar
+  s('de1',f$(int_mo_a));s('de2',f$(whs_mo));s('de3',f$(net_mo_a));
+  s('de4',f$(opl));s('de5',f$(dca_mo_a));s('de7',f$(Math.max(0,net_mo_a)*ac));
+
+  // Engine card
+  s('ec1',fB(down/b0));
+  s('ec2',(lpy*down/b0).toFixed(3)+' BTC/yr');
+  s('ec3',fM(A.port));
+  s('ec4',fP(be_whs));
+  s('ec5',f$(Math.max(0,net_mo_a)*ac));
+  s('ec6',fX(A.mult));
+
+  // Thermometer
+  const TMIN=0.04,TMAX=0.16;
+  const pct=v=>Math.max(0,Math.min(100,(v-TMIN)/(TMAX-TMIN)*100));
+  const be1pct=pct(be_whs),be2pct=pct(be_opex),curpct=pct(rb);
+  const bar=document.getElementById('thermo-bar');
+  if(bar){bar.innerHTML=`<div style="position:absolute;left:0;width:${be1pct}%;height:100%;background:linear-gradient(90deg,#C0392B,#E74C3C)"></div><div style="position:absolute;left:${be1pct}%;width:${Math.max(0,be2pct-be1pct)}%;height:100%;background:linear-gradient(90deg,#E67E22,#F39C12)"></div><div style="position:absolute;left:${be2pct}%;width:${Math.max(0,100-be2pct)}%;height:100%;background:linear-gradient(90deg,#27AE60,#2ECC71)"></div><div style="position:absolute;left:${curpct}%;top:-4px;width:3px;height:36px;background:var(--navy);border-radius:2px;transform:translateX(-50%);box-shadow:0 0 0 2px #FFF,0 0 0 4px var(--navy);z-index:10"></div>`;}
+  const labs=document.getElementById('thermo-labels');
+  if(labs){labs.innerHTML=`<div style="position:absolute;left:${pct(be_whs)}%;transform:translateX(-50%);text-align:center;white-space:nowrap"><div style="font-family:var(--fm);font-size:.60rem;font-weight:600;color:#E74C3C">${(be_whs*100).toFixed(2)}%</div><div style="font-size:.58rem;color:var(--text3)">Spread=0</div></div><div style="position:absolute;left:${pct(be_opex)}%;transform:translateX(-50%);text-align:center;white-space:nowrap"><div style="font-family:var(--fm);font-size:.60rem;font-weight:600;color:#E67E22">${(be_opex*100).toFixed(2)}%</div><div style="font-size:.58rem;color:var(--text3)">Opex covered</div></div><div style="position:absolute;left:${curpct}%;transform:translateX(-50%);text-align:center;white-space:nowrap;top:-2px"><div style="font-family:var(--fm);font-size:.62rem;font-weight:700;color:var(--navy)">▲ You</div></div>`;}
+  s('th-cur',(rb*100).toFixed(2)+'%');
+  const th1=document.getElementById('th-be1');const th2=document.getElementById('th-be2');
+  if(th1){th1.textContent=(be_whs*100).toFixed(2)+'%';th1.style.color=rb<be_whs?'#E74C3C':'#27AE60';}
+  if(th2){th2.textContent=(be_opex*100).toFixed(2)+'%';th2.style.color=rb<be_opex?'#E74C3C':'#27AE60';}
+
+  // Summary cards
+  s('c1a',f$(orig));s('c1b',f$(orig));s('c1c',f$(orig));s('c1d','— same for all');
+  s('c2a',fM(A.tS));
+  const c2b=document.getElementById('c2b');if(c2b){c2b.textContent=fM(B.tS);c2b.className='cv '+(B.tS>=0?'cy':'rv re');}
+  s('c2c',fM(C.tS));
+  const sd=A.tS-B.tS;const c2d=document.getElementById('c2d');
+  if(c2d){c2d.className='cdelta '+(sd>0?'dp':'dn');c2d.textContent=(sd>=0?'+ ':'- ')+fM(Math.abs(sd))+' A vs B';}
+  s('c3a',f$(A.tDraw));s('c3b',f$(B.tDraw));s('c3c',f$(C.tDraw));
+  const dd=B.tDraw-A.tDraw;const c3d=document.getElementById('c3d');
+  if(c3d){c3d.className='cdelta '+(dd>0?'dn':'dp');c3d.textContent=(dd>=0?'+ ':'- ')+fM(Math.abs(dd))+' B vs A';}
+  s('c4a',fM(A.port));s('c4b',fM(B.port));s('c4c',fM(C.port));
+  const db=A.port-B.port;const c4d=document.getElementById('c4d');
+  if(c4d){c4d.className='cdelta '+(db>0?'dp':'dn');c4d.textContent=(db>=0?'+ ':'- ')+fM(Math.abs(db))+' A vs B';}
+  s('cmult',fX(A.mult));
+  s('cmults','A: '+fX(A.mult)+' · B: '+fX(B.mult)+' · C: '+fX(C.mult));
+
+  // Charts
+  chp.data.datasets[0].data=A.yp.map(d=>d.p);
+  chp.data.datasets[1].data=B.yp.map(d=>d.p);
+  chp.data.datasets[2].data=C.yp.map(d=>d.p);
+  chp.update('none');
+
+  chia.data.datasets[0].data=A.aW;chia.data.datasets[1].data=A.aO;chia.data.datasets[2].data=A.aD;chia.update('none');
+  chib.data.datasets[0].data=B.aW;chib.data.datasets[1].data=B.aO;chib.data.datasets[2].data=B.aD;chib.update('none');
+
+  // BTC portfolio dollar value: origination stack + spread DCA stack
+  chorig.data.datasets[0].data=origBTC.map(d=>d.portVal);
+  chorig.data.datasets[1].data=A.yp.slice(1).map(d=>d.p);
+  chorig.update('none');
+
+  // Company cash flow: total annual spread vs surplus
+  chs.data.datasets[0].data=coYears.map(d=>d.ann_spread);
+  chs.data.datasets[1].data=coYears.map(d=>d.surplus);
+  chs.update('none');
+
+  // Economic value breakdown
+  chbk.data.datasets[0].data=[orig,orig,orig];
+  chbk.data.datasets[1].data=[Math.max(0,A.tS),Math.max(0,B.tS),Math.max(0,C.tS)];
+  chbk.data.datasets[2].data=[A.port,B.port,C.port];
+  chbk.update('none');
+
+  // EV callout cards
+  s('ev-total-a',fM(A.ev));s('ev-fee-a',fM(orig));s('ev-sprd-a',fM(A.tS));s('ev-btc-a',fM(A.port));
+  s('ev-total-b',fM(B.ev));s('ev-fee-b',fM(orig));s('ev-sprd-b',fM(B.tS));s('ev-btc-b',fM(B.port));
+  s('ev-total-c',fM(C.ev));s('ev-fee-c',fM(orig));s('ev-sprd-c',fM(C.tS));s('ev-btc-c',fM(C.port));
+
+  chu.data.datasets[0].data=[A.initU,B.initU,C.initU];
+  chu.data.datasets[1].data=[A.dcaU,B.dcaU,C.dcaU];
+  chu.update('none');
+
+  chbl.data.datasets[0].data=A.mo.map(d=>Math.max(0,d.spd));
+  chbl.data.datasets[1].data=B.mo.map(d=>d.spd);
+  chbl.data.datasets[2].data=C.mo.map(d=>d.spd);
+  chbl.update('none');
+
+  // Metrics table
+  const origBTC_y10=origBTC[9]?origBTC[9].portVal:0;
+  s('t1a',f$(int_mo_a));s('t1b',f$(int_mo_a));s('t1c',f$(int_mo_a));
+  s('t2a',f$(whs_mo));s('t2b',f$(whs_mo));s('t2c',f$((down+loan)*rw/12));
+  s('t3a',f$(net_mo_a));s('t3b',f$(B.mo[0]?.spd||0));s('t3c',f$(C.mo[0]?.spd||0));
+  s('t4a',f$(opl));s('t4b',f$(opl));s('t4c',f$(opl));
+  s('t5a',f$(dca_mo_a));s('t5b',f$(B.mo[0]?Math.max(0,B.mo[0].spd-opl):0));s('t5c',f$(C.mo[0]?Math.max(0,C.mo[0].spd-opl):0));
+  s('t6a',f$(Math.max(0,net_mo_a)*ac));s('t6b',f$(Math.max(0,(B.mo[0]?.spd||0))*ac));s('t6c',f$(Math.max(0,(C.mo[0]?.spd||0))*ac));
+  s('t7a',f$(down));s('t7b',f$(down));s('t7c',f$(down));
+  s('t8a',f$(b0));s('t8b',f$(b0));s('t8c',f$(b0));
+  s('t9a',fB(A.initU));s('t9b',fB(B.initU));s('t9c',fB(C.initU));
+  s('t10a',f$(A.pxM));s('t10b',f$(B.pxM));s('t10c',f$(C.pxM));
+  s('t11a',fB(A.cum));s('t11b',fB(B.cum));s('t11c',fB(C.cum));
+  s('t12a',f$(A.port));s('t12b',f$(B.port));s('t12c',f$(C.port));
+  s('t13a',f$(A.app));s('t13b',f$(B.app));s('t13c',f$(C.app));
+  s('t14a',fX(A.mult));s('t14b',fX(B.mult));s('t14c',fX(C.mult));
+  s('t15a',f$(down));s('t15b',f$(down));s('t15c',f$(down));
+  s('t16a',lpy+' loans/yr');s('t16b',lpy+' loans/yr');s('t16c',lpy+' loans/yr');
+  s('t17a',fM(origBTC_y10));s('t17b',fM(origBTC_y10));s('t17c',fM(origBTC_y10));
+  s('t18a',f$(orig));s('t18b',f$(orig));s('t18c',f$(orig));
+  s('t19a',f$(A.tI));s('t19b',f$(B.tI));s('t19c',f$(C.tI));
+  s('t20a',f$(A.tW));s('t20b',f$(B.tW));s('t20c',f$(C.tW));
+  s('t21a',f$(A.tS));
+  const t21b=document.getElementById('t21b');if(t21b){t21b.textContent=f$(B.tS);t21b.className='rv '+(B.tS>=0?'cy':'re');}
+  s('t21c',f$(C.tS));
+  s('t22a',f$(A.tDraw));s('t22b',f$(B.tDraw));s('t22c',f$(C.tDraw));
+  s('t23a',f$(A.ev));s('t23b',f$(B.ev));s('t23c',f$(C.ev));
+}
+
+['sp','sd','srb','srw','so','sb0','sbg','sox','sac','slpy'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',update);
+});
+update();
+</script>
+
+<div id="intro-modal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <div class="modal-logo">Paralel<span>.</span> &mdash; Commercial Loan Model</div>
+      <div class="modal-sub">Real Estate Lending, Engineered for the Bitcoin Age</div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="ms-title">What Is Paralel</div>
+        <p class="modal-p">Paralel is a Bitcoin accumulation engine that uses mortgage loans as the acquisition vehicle. Every loan closing deploys the borrower's down payment into Bitcoin on Paralel's balance sheet. The spread between the borrower's interest rate and the warehouse cost funds operations. The Bitcoin is never sold.</p>
+        <p class="modal-p">This model shows the 10-year economics of a single commercial loan under three structural scenarios. All numbers update live the moment any input is changed.</p>
+      </div>
+      <div class="modal-section">
+        <div class="ms-title">What You Can Change</div>
+        <p class="modal-p">Every slider on the left panel is a modifiable assumption. Drag any slider and every chart, card, and table recalculates instantly. There are no locked values and no scenario you can break. The key levers are the borrower rate, the warehouse rate, the Bitcoin growth assumption, and the number of active loans sharing the operating cost.</p>
+        <div class="legend-grid">
+          <div class="legend-item"><div class="legend-dot" style="background:var(--navy)"></div><div class="legend-lbl"><strong>Property &amp; Loan</strong> &mdash; deal size, down payment, loan term</div></div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--cyan)"></div><div class="legend-lbl"><strong>Rate Parameters</strong> &mdash; borrower rate, warehouse rate, origination fee</div></div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--orange)"></div><div class="legend-lbl"><strong>Bitcoin Parameters</strong> &mdash; starting price and annual growth assumption</div></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#27AE60"></div><div class="legend-lbl"><strong>Operating Economics</strong> &mdash; company opex, loan volume, active loans</div></div>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="ms-title">The Three Scenarios</div>
+        <div class="scenario-grid">
+          <div class="sc-card a">
+            <div class="sc-lbl a">&#9733; Recommended</div>
+            <div class="sc-name">Scenario A &mdash; IO + Balloon</div>
+            <div class="sc-desc">The borrower pays interest only throughout the term and repays the full principal as a balloon at maturity. The net spread is constant throughout the loan life. This is Paralel's core product.</div>
+          </div>
+          <div class="sc-card b">
+            <div class="sc-lbl b">For Reference Only</div>
+            <div class="sc-name">Scenario B &mdash; Full Amortization</div>
+            <div class="sc-desc">Shown to explain why standard amortization does not work for this capital structure. As the borrower pays down principal, interest income falls while warehouse cost stays fixed. The spread turns negative mid-loan.</div>
+          </div>
+          <div class="sc-card c">
+            <div class="sc-lbl c">Middle Ground</div>
+            <div class="sc-name">Scenario C &mdash; Partial + Balloon</div>
+            <div class="sc-desc">Payments are based on a longer amortization schedule, keeping them lower. The warehouse cost tracks the declining balance. The spread stays positive throughout. The remaining balance is due as a balloon at maturity.</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="ms-title">The Break-Even Thermometer</div>
+        <p class="modal-p">The thermometer shows three zones. <strong style="color:#E74C3C">Red</strong> &mdash; the borrower rate is below the minimum needed to cover the warehouse cost. The spread is negative. <strong style="color:#E67E22">Yellow</strong> &mdash; the spread is positive but does not fully cover operating expenses per loan. The operational capital raise covers the gap. <strong style="color:#27AE60">Green</strong> &mdash; the spread fully covers all operating expenses with surplus remaining for Bitcoin DCA. Both threshold rates recalculate automatically when the warehouse rate, opex, or loan size changes.</p>
+      </div>
+      <div class="modal-section">
+        <div class="ms-title or">The Bitcoin Number Is the Point</div>
+        <p class="modal-p">The total economic value shown for each scenario is dominated by the Bitcoin portfolio at Year 10. The spread keeps the lights on. The origination fee is upfront revenue at closing. The Bitcoin &mdash; purchased at closing with the borrower's own down payment, serviced by the borrower's interest payments &mdash; is the primary wealth creation vehicle.</p>
+        <p class="modal-p">Paralel does not buy Bitcoin with its own capital. The warehouse funds it and the borrower services the cost. Every loan closing is a Bitcoin purchase at that day's market price. Originating multiple loans per year is Paralel's dollar-cost averaging strategy &mdash; each closing is a timed purchase at a different price.</p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <div class="modal-tagline">Real Estate Lending, Engineered for the Bitcoin Age</div>
+      <button class="btn-enter" onclick="document.getElementById('intro-modal').style.display='none'">Enter the Model &rarr;</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
